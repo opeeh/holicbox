@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAZWA}}</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{--tlo:#14121f;--karta:#1e1b2e;--linia:#322e48;--tekst:#f5f3ff;--szary:#9d99bc;--zolty:#ffd84a;--czer:#ff4d6d}
+  *{box-sizing:border-box}
+  html{scrollbar-width:thin;scrollbar-color:var(--linia) transparent}
+  body{margin:0 auto;padding:0 14px;max-width:520px;min-height:100vh;display:flex;flex-direction:column;background:var(--tlo);color:var(--tekst);font:14px/1.45 "Segoe UI",sans-serif}
+  header{position:sticky;top:0;z-index:1;background:var(--tlo);padding-top:12px}
+  header .rzad{justify-content:space-between}
+  h1{font-size:18px;margin:0}
+  nav{display:flex;gap:4px;margin-top:10px;border-bottom:1px solid var(--linia)}
+  nav button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--szary);min-height:40px}
+  nav button[aria-selected=true]{color:var(--tekst);border-bottom-color:var(--zolty);font-weight:600}
+  main{flex:1;padding-top:4px}
+  footer{margin-top:20px;padding:10px 0 12px;border-top:1px solid var(--linia);color:var(--szary);font-size:13px}
+  footer .rzad{justify-content:space-between;flex-wrap:wrap}
+  .autor{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;border:1px solid var(--linia);border-radius:20px;background:var(--karta);color:var(--tekst);font-weight:600;text-decoration:none}
+  .autor:hover{border-color:#9146ff}
+  .autor svg{width:18px;height:18px;fill:#9146ff;flex:none}
+  footer .male-linki{display:flex;gap:12px;align-items:center}
+  footer .male-linki a{display:inline-flex;align-items:center;min-height:36px;color:var(--szary)}
+  body.dok{padding-top:8px;min-height:0}
+  h2{font-size:13px;color:var(--szary);font-weight:600;margin:18px 0 6px}
+  .karta{background:var(--karta);border:1px solid var(--linia);border-radius:8px;padding:10px 12px}
+  .rzad{display:flex;gap:8px;align-items:center}
+  .rosnie{flex:1;min-width:0}
+  .utwor{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .opis{color:var(--szary);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  button{min-height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--linia);background:transparent;color:var(--tekst);font:inherit;cursor:pointer}
+  button:hover{border-color:var(--szary)}
+  button:active{transform:scale(.97)}
+  button.glowny{background:var(--zolty);border-color:var(--zolty);color:#14121f;font-weight:600}
+  button.groz:hover{border-color:var(--czer);color:var(--czer)}
+  input[type=text],input[type=number],textarea{width:100%;min-height:36px;padding:6px 10px;background:var(--tlo);color:var(--tekst);border:1px solid var(--linia);border-radius:6px;font:inherit}
+  input[type=number]{width:80px}
+  :focus-visible{outline:2px solid var(--zolty);outline-offset:1px}
+  label{display:block;margin:10px 0 4px}
+  label.ptak{display:flex;gap:8px;align-items:center;min-height:32px;margin:2px 0;cursor:pointer}
+  input[type=checkbox]{width:18px;height:18px;accent-color:var(--zolty)}
+  ul{list-style:none;margin:0;padding:0}
+  li{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--linia)}
+  li:first-child{border-top:0}
+  ol{margin:0;padding-left:18px}
+  a{color:var(--zolty)}
+  code{display:block;padding:8px;margin:4px 0;background:var(--tlo);border-radius:6px;word-break:break-all;user-select:all}
+  .nowa{border-color:var(--zolty);margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .uwaga{border-color:var(--czer);color:var(--czer);margin-bottom:8px}
+  details summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+  #info{position:fixed;left:14px;right:14px;bottom:52px;max-width:492px;margin-inline:auto;text-align:center;pointer-events:none}
+  #info:empty{display:none}
+  .nr{width:22px;flex:none;text-align:center;color:var(--szary);font-variant-numeric:tabular-nums}
+  .kto{color:var(--zolty)}
+  button.maly{min-height:32px;min-width:32px;padding:0 6px}
+  button:disabled{opacity:.3;cursor:default;border-color:var(--linia)}
+  li .znak{font-size:12px;color:var(--zolty);flex:none}
+  body.dok .tylko-okno{display:none}
+  [hidden]{display:none!important}
+  .wybor{display:block;width:100%;text-align:left;padding:10px 12px;margin:8px 0;height:auto}
+  .wybor b{display:block}
+  .wybor span{color:var(--szary);font-size:13px}
+  .wybor[aria-pressed=true]{border-color:var(--zolty);background:var(--karta)}
+  .kod{font:700 28px/1.2 Consolas,monospace;letter-spacing:.1em;text-align:center;user-select:all;margin:8px 0}
+  .kroki>li{display:list-item;border:0;padding:4px 0}
+  .stanik{margin:10px 0 0;color:var(--szary)}
+  .stanik.tak{color:var(--zolty);font-weight:600}
+  .punkt{background:var(--karta);border:1px solid var(--linia);border-radius:8px;margin-top:8px}
+  .punkt>summary{display:flex;gap:10px;align-items:center;min-height:56px;padding:6px 12px;cursor:pointer;list-style:none}
+  .punkt>summary::-webkit-details-marker{display:none}
+  .punkt>summary::after{content:"›";font-size:20px;color:var(--szary);transform:rotate(90deg)}
+  .punkt[open]>summary::after{transform:rotate(-90deg)}
+  .punkt>summary b{display:block}
+  .punkt>.tresc{padding:0 12px 12px;border-top:1px solid var(--linia)}
+  .znacznik{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--linia);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .punkt.zrobione .znacznik{background:var(--zolty);border-color:var(--zolty);color:#14121f}
+  .gotowe{margin-top:12px;border-color:var(--zolty)}
+  .gotowe b{color:var(--zolty)}
+  h3{font-size:13px;color:var(--szary);margin:14px 0 4px}
+  .link{border:0;color:var(--szary);text-decoration:underline;padding:0;margin-top:8px}
+</style>
+</head>
+<body>
+<header class="tylko-okno">
+  <div class="rzad"><h1>{{NAZWA}}</h1><span class="opis" id="status"></span></div>
+  <nav id="zakladki" role="tablist">
+    <button role="tab" data-z="kolejka" aria-selected="true" data-en="Queue">Kolejka</button>
+    <button role="tab" data-z="ustawienia" aria-selected="false" data-en="Setup">Ustawienia</button>
+    <button role="tab" data-z="zasady" aria-selected="false" data-en="Rules">Zasady</button>
+    <button role="tab" data-z="pomoc" aria-selected="false" data-en="Help">Pomoc</button>
+  </nav>
+</header>
+<main>
+<div class="karta uwaga" id="problem" hidden></div>
+<div class="karta nowa" id="nowa" hidden><span id="nowaTekst"></span> <a id="nowaLink" href="#" target="_blank" rel="noopener" data-en="Download">Pobierz</a> <button class="maly" id="nowaZamknij" data-en="Later" aria-label="Later">Później</button></div>
+
+<div class="karta" id="wOknie" hidden data-en="Finish setup in the app window.">Dokończ ustawienia w oknie programu.</div>
+
+<section id="praca">
+<div id="z-ustawienia" hidden>
+<div class="karta gotowe" id="wszystko" hidden><b data-en="✓ All set">✓ Wszystko gotowe</b><div data-en="Viewers can request songs.">Widzowie mogą prosić o utwory.</div><p><button class="glowny" id="doKolejki" data-en="Show the queue">Pokaż kolejkę</button></p></div>
+<h2 id="postep"></h2>
+<details class="punkt" id="p-spotify">
+  <summary><span class="znacznik">1</span><span class="rosnie"><b data-en="Spotify">Spotify</b><span class="opis" id="o-spotify"></span></span></summary>
+  <div class="tresc">
+    <ol class="kroki">
+      <li><span data-en="Open the">Otwórz</span> <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener" data-en="Spotify developer dashboard">panel deweloperski Spotify</a> <span data-en="and create an app (“Create app”).">i utwórz aplikację („Create app”).</span></li>
+      <li><span data-en="Paste this into Redirect URI:">W polu Redirect URI wklej:</span><code id="powrot"></code><button class="maly" data-kopiuj="powrot" data-en="Copy address">Kopiuj adres</button></li>
+      <li data-en="Copy the Client ID and paste it here.">Skopiuj Client ID i wklej tutaj.</li>
+    </ol>
+    <label for="clientId">Client ID</label>
+    <input type="text" id="clientId" autocomplete="off" spellcheck="false">
+    <p><button class="glowny" id="zaloguj" data-en="Log in to Spotify">Zaloguj do Spotify</button></p>
+    <div class="stanik" id="stanSpotify"></div>
+    <div class="opis" style="white-space:normal"><span data-en="The queue needs a Premium account.">Do kolejki potrzebne jest konto Premium.</span> <a href="/instrukcja#spotify" target="_blank" data-en="Guide with screenshots">Instrukcja ze zrzutami (PL / EN)</a></div>
+  </div>
+</details>
+<details class="punkt" id="p-droga">
+  <summary><span class="znacznik">2</span><span class="rosnie"><b data-en="Viewer requests">Prośby widzów</b><span class="opis" id="o-droga"></span></span></summary>
+  <div class="tresc">
+  <button class="wybor" data-droga="twitch"><b data-en="Straight from Twitch (easiest)">Prosto z Twitcha (najprościej)</b><span data-en="Connect your channel and the app does the rest.">Łączysz kanał, program robi resztę.</span></button>
+  <button class="wybor" data-droga="sb"><b data-en="Through Streamer.bot">Przez Streamer.bota</b><span data-en="If you already use Streamer.bot. You paste one piece of code.">Gdy już go używasz. Wklejasz jeden kawałek kodu.</span></button>
+
+  <div id="d-twitch">
+    <h3 data-en="Reward and command">Nagroda i komenda</h3>
+    <div>
+      <label for="twitchNazwa" data-en="Channel point reward name">Nazwa nagrody za punkty kanału</label>
+      <input type="text" id="twitchNazwa" maxlength="45">
+      <label for="twitchKoszt" data-en="Cost in points">Koszt w punktach</label>
+      <input type="number" id="twitchKoszt" min="1">
+      <label class="ptak"><input type="checkbox" id="komendaSr"> <span data-en="Also the !sr command in chat">Także komenda !sr na czacie</span></label>
+      <label class="ptak"><input type="checkbox" class="odpisuj"> <span data-en="Reply to viewers in chat">Odpisuj widzom na czacie</span></label>
+    </div>
+    <h3 data-en="Your channel">Twój kanał</h3>
+    <div>
+      <div id="twPolacz">
+        <button class="glowny" id="twZaloguj" data-en="Connect Twitch">Połącz z Twitchem</button>
+      </div>
+      <div id="twKod" hidden>
+        <div data-en="On the Twitch page confirm this code and click “Authorize”:">Na stronie Twitcha potwierdź ten kod i kliknij „Autoryzuj”:</div>
+        <div class="kod" id="kodTwitch"></div>
+        <a id="linkTwitch" target="_blank" rel="noopener" data-en="Open the Twitch page">Otwórz stronę Twitcha</a>
+      </div>
+      <div class="stanik" id="stanTwitch"></div>
+      <button class="link" id="twWyloguj" data-en="Disconnect Twitch">Odłącz Twitcha</button>
+    </div>
+    <p class="opis" style="white-space:normal" data-en="If you used Song Request in Streamer.bot before, turn off its triggers there, or songs will be added twice.">Jeśli Song Request działał wcześniej przez Streamer.bota, wyłącz tam jego wyzwalacze, bo utwory dodadzą się dwa razy.</p>
+  </div>
+
+  <div id="d-sb">
+    <h3 data-en="1. Reward">1. Nagroda</h3>
+    <div><ol class="kroki">
+      <li data-en="In Streamer.bot open: Platforms → Twitch → Channel Point Rewards.">W Streamer.bocie otwórz: Platforms → Twitch → Channel Point Rewards.</li>
+      <li data-en="Right click → Add. Name: Song Request. Require viewer text input. Do not skip the request queue.">Prawy klik → Add. Nazwa: Song Request. Włącz wpisywanie tekstu przez widza. Nie włączaj pomijania kolejki nagród.</li>
+    </ol></div>
+    <h3 data-en="2. Action with code">2. Akcja z kodem</h3>
+    <div>
+      <ol class="kroki">
+        <li data-en="Actions → right click → Add. Name: Song Request.">Actions → prawy klik → Add. Nazwa: Song Request.</li>
+        <li data-en="In Sub-Actions of this action: right click → Core → C# → Execute C# Code.">W Sub-Actions tej akcji: prawy klik → Core → C# → Execute C# Code.</li>
+        <li data-en="Delete everything in the code window, then paste the code (Ctrl+V).">Skasuj wszystko w oknie kodu i wklej (Ctrl+V).</li>
+        <li data-en="Click Find Refs, then Compile (“Compiled successfully”), then Save and Compile.">Kliknij Find Refs, potem Compile („Compiled successfully”), potem Save and Compile.</li>
+      </ol>
+      <p><button class="glowny" id="kopiujKod" data-en="Copy the code">Kopiuj kod</button></p>
+      <details><summary class="opis" data-en="What does this code do?">Co robi ten kod?</summary>
+        <div data-en="It sends the viewer's name and text to this app on your computer. If the song gets into the queue, the reward is marked as done; if not, the points go back. It reads no passwords and sends nothing to the internet.">Przekazuje nick widza i wpisany tekst do tego programu na Twoim komputerze. Gdy utwór wejdzie do kolejki, zalicza nagrodę; gdy nie, oddaje punkty. Nie czyta haseł i nic nie wysyła do internetu.</div>
+        <code id="podgladKodu" style="white-space:pre;overflow:auto;max-height:180px;font-size:12px;word-break:normal"></code>
+      </details>
+    </div>
+    <h3 data-en="3. Triggers">3. Wyzwalacze</h3>
+    <div><ol class="kroki">
+      <li data-en="In Triggers of the action: Twitch → Channel Reward → Reward Redemption → Song Request.">W Triggers akcji: Twitch → Channel Reward → Reward Redemption → Song Request.</li>
+      <li data-en="For the !sr command: Commands → Add, command !sr, enabled. Then in the action's Triggers: Core → Commands → Command Triggered → !sr.">Komenda !sr: Commands → Add, komenda !sr, włączona. Potem w Triggers akcji: Core → Commands → Command Triggered → !sr.</li>
+    </ol>
+    <label class="ptak"><input type="checkbox" class="odpisuj"> <span data-en="Reply to viewers in chat">Odpisuj widzom na czacie</span></label>
+    </div>
+  </div>
+  </div>
+</details>
+<details class="punkt" id="p-test">
+  <summary><span class="znacznik">3</span><span class="rosnie"><b data-en="Test it">Sprawdź, czy działa</b><span class="opis" id="o-test"></span></span></summary>
+  <div class="tresc">
+    <ol class="kroki">
+      <li data-en="Start any song in Spotify.">Włącz w Spotify dowolny utwór.</li>
+      <li data-en="In your chat type !sr Daft Punk One More Time, or redeem the reward.">Na swoim czacie napisz !sr Daft Punk One More Time albo odbierz nagrodę.</li>
+    </ol>
+    <div class="stanik" id="stanTest" role="status"></div>
+    <div class="stanik" id="stanSb"></div>
+  </div>
+</details>
+<details class="punkt" id="p-obs">
+  <summary><span class="znacznik">4</span><span class="rosnie"><b data-en="Queue inside OBS">Kolejka w OBS</b><span class="opis" id="o-obs"></span></span></summary>
+  <div class="tresc">
+    <ol class="kroki">
+      <li data-en="In OBS: Docks → Custom Browser Docks.">W OBS: Doki → Własne doki przeglądarki.</li>
+      <li><span data-en="Name: Song Request. Paste this into URL:">Nazwa: Song Request. W polu URL wklej:</span><code id="adresDoku2"></code><button class="maly" data-kopiuj="adresDoku2" data-en="Copy address">Kopiuj adres</button></li>
+      <li data-en="Click Apply and drag the new panel where you like.">Kliknij Zastosuj i przeciągnij nowy panel, gdzie chcesz.</li>
+    </ol>
+  </div>
+</details>
+</div>
+
+<div id="z-kolejka">
+  <label class="ptak"><input type="checkbox" id="przyjmuj"> <span data-en="Accept viewer requests">Przyjmuj prośby widzów</span></label>
+
+  <h2 data-en="Now playing">Teraz gra</h2>
+  <div class="karta rzad">
+    <div class="rosnie"><div class="utwor" id="tytul"></div><div class="opis" id="kto"></div></div>
+    <button class="glowny" id="pomin" data-en="Skip">Pomiń</button>
+  </div>
+
+  <h2 id="ile">Kolejka widzów</h2>
+  <div class="karta"><ul id="kolejka"></ul><div class="opis" id="pusto" data-en="Empty. Waiting for the first request.">Pusto. Czeka na pierwszą prośbę.</div></div>
+
+  <details id="hist"><summary class="opis" data-en="Recent requests">Ostatnie od widzów</summary><div class="karta"><ul id="historia"></ul></div></details>
+
+  <h2 data-en="Add yourself">Dodaj sam</h2>
+  <form class="rzad" id="dodaj">
+    <input type="text" id="fraza" class="rosnie" placeholder="np. Daft Punk One More Time" aria-label="Tytuł albo link ze Spotify">
+    <button data-en="Add">Dodaj</button>
+  </form>
+
+</div>
+
+<div id="z-zasady" hidden>
+  <h2 data-en="Request rules">Zasady próśb</h2>
+  <div class="karta">
+    <label for="maxMinut" data-en="Longest song (minutes, 0 = no limit)">Najdłuższy utwór (minuty, 0 = bez limitu)</label>
+    <input type="number" id="maxMinut" min="0" max="60">
+    <label for="maxNaOsobe" data-en="Songs per viewer at once (0 = no limit)">Ile naraz od jednej osoby (0 = bez limitu)</label>
+    <input type="number" id="maxNaOsobe" min="0" max="50">
+    <label class="ptak"><input type="checkbox" id="bezExplicit"> <span data-en="No explicit songs (Spotify label)">Bez wulgaryzmów (oznaczenie Spotify)</span></label>
+    <label class="ptak"><input type="checkbox" id="odpisujNaCzacie"> <span data-en="Reply to viewers in chat">Odpisuj widzom na czacie</span></label>
+    <label for="zablokowane" data-en="Blocked (artist or title, one per line)">Zablokowane (wykonawca albo tytuł, każdy w nowej linii)</label>
+    <textarea id="zablokowane" rows="3"></textarea>
+  </div>
+
+</div>
+
+<div id="z-pomoc" hidden>
+  <h2 data-en="Guide">Instrukcja</h2>
+  <div class="karta"><a href="/instrukcja" target="_blank" data-en="Step by step with screenshots">Krok po kroku ze zrzutami (PL / EN)</a></div>
+  <h2 data-en="Updates">Aktualizacje</h2>
+  <div class="karta"><div class="opis"><span data-en="Version">Wersja</span> <span id="wersja"></span></div>
+    <label class="ptak"><input type="checkbox" id="sprawdzajAktualizacje"> <span data-en="Check GitHub for a new version (one request every 12 hours)">Sprawdzaj na GitHubie, czy jest nowa wersja (jedno zapytanie na 12 godzin)</span></label></div>
+  <h2>Spotify</h2>
+  <div class="karta"><div class="opis" id="waznosc"></div><p><button class="groz" id="wyloguj" data-en="Log out of Spotify">Wyloguj ze Spotify</button></p></div>
+</div>
+</section>
+</main>
+
+<footer class="tylko-okno">
+  <div class="rzad">
+    <div class="rzad"><span data-en="Made by">Zrobione przez</span>
+      <a class="autor" href="https://www.twitch.tv/opeh" target="_blank" rel="noopener" aria-label="opeh, Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>opeh</a></div>
+    <div class="male-linki"><a href="/instrukcja" target="_blank" data-en="Guide">Instrukcja</a><button id="jezyk" class="maly"></button></div>
+  </div>
+</footer>
+<div class="karta" id="info" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const dok=location.pathname==='/dok';
+if(dok)document.body.classList.add('dok'); // dok w OBS: sama kolejka
+// Wlasne okno programu zawsze w tym samym, waskim rozmiarze (Edge pamieta poprzedni i ignoruje --window-size).
+if(location.search==='?okno'){try{window.resizeTo(520,800)}catch(e){}}
+$('adresDoku2').textContent=location.origin+'/dok';
+function zakladka(z){
+  for(const b of $('zakladki').children){const ta=b.dataset.z===z;b.setAttribute('aria-selected',ta);$('z-'+b.dataset.z).hidden=!ta}
+  scrollTo(0,0);
+}
+for(const b of $('zakladki').children)b.onclick=()=>zakladka(b.dataset.z);
+let jezyk=null;
+const T=(pl,en)=>jezyk==='en'?en:pl;
+function ustawJezyk(j){
+  if(j===jezyk)return;
+  jezyk=j;document.documentElement.lang=j;ostatnia='';
+  for(const el of document.querySelectorAll('[data-en]')){el.dataset.pl??=el.textContent;el.textContent=T(el.dataset.pl,el.dataset.en)}
+  $('fraza').placeholder=T('np. Daft Punk One More Time','e.g. Daft Punk One More Time');
+  $('fraza').setAttribute('aria-label',T('Tytuł albo link ze Spotify','Title or Spotify link'));
+  $('jezyk').textContent=T('English','Polski');
+}
+$('jezyk').onclick=()=>wyslij('ustawienia',{jezyk:T('en','pl')});
+let zegar;
+function powiedz(t){$('info').textContent=t;clearTimeout(zegar);zegar=setTimeout(()=>$('info').textContent='',3500)}
+async function wyslij(co,dane){
+  try{
+    const o=await fetch('/api/'+co,{method:'POST',headers:{'X-SR':'1'},body:new URLSearchParams(dane||{})});
+    const w=await o.json();powiedz(w.tekst);odswiez();return w;
+  }catch(e){powiedz(T('Program nie odpowiada. Uruchom {{NAZWA}}.','The app is not responding. Start {{NAZWA}}.'));return{ok:false}}
+}
+const pola=['sprawdzajAktualizacje','przyjmuj','bezExplicit','odpisujNaCzacie','maxMinut','maxNaOsobe','zablokowane','clientId','twitchNazwa','twitchKoszt','komendaSr'];
+let zmieniane=null;
+for(const id of pola){
+  const el=$(id);
+  el.addEventListener('input',()=>zmieniane=id);
+  el.addEventListener('change',async()=>{await wyslij('ustawienia',{[id]:el.type==='checkbox'?(el.checked?'1':'0'):el.value});zmieniane=null});
+}
+$('zaloguj').onclick=async()=>{const w=await wyslij('ustawienia',{clientId:$('clientId').value});if(w.ok)wyslij('zaloguj')};
+$('nowaZamknij').onclick=()=>{sessionStorage.setItem('nowaUkryta',ostatniStan.aktualizacja.wersja);$('nowa').hidden=true};
+$('pomin').onclick=()=>wyslij('pomin');
+$('wyloguj').onclick=()=>wyslij('wyloguj');
+$('dodaj').onsubmit=async e=>{e.preventDefault();if(!$('fraza').value.trim())return;const w=await wyslij('prosba',{kto:T('Ty (panel)','You (panel)'),tekst:$('fraza').value});if(w.ok)$('fraza').value=''};
+
+// ---------- kreator ----------
+async function kopiuj(t){
+  try{await navigator.clipboard.writeText(t)}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+  powiedz(T('Skopiowane','Copied'));
+}
+for(const b of document.querySelectorAll('[data-kopiuj]'))b.onclick=()=>kopiuj($(b.dataset.kopiuj).textContent);
+let kodAkcji='';
+fetch('/akcja-sb').then(o=>o.text()).then(t=>{kodAkcji=t;$('podgladKodu').textContent=t}).catch(()=>{});
+$('kopiujKod').onclick=()=>kodAkcji?kopiuj(kodAkcji):powiedz(T('Kod się jeszcze nie wczytał.','The code has not loaded yet.'));
+for(const b of document.querySelectorAll('[data-droga]'))b.onclick=()=>wyslij('ustawienia',{droga:b.dataset.droga});
+for(const el of document.querySelectorAll('.odpisuj'))el.onchange=()=>wyslij('ustawienia',{odpisujNaCzacie:el.checked?'1':'0'});
+$('twZaloguj').onclick=()=>wyslij('twitch/zaloguj');
+$('twWyloguj').onclick=()=>wyslij('twitch/wyloguj');
+$('doKolejki').onclick=()=>{zakladka('kolejka');wyslij('ustawienia',{gotowe:'1'})};
+let pierwszyStan=true,biezacy=null;
+function stanik(id,tak,tekst){const e=$(id);e.className='stanik'+(tak?' tak':'');e.textContent=(tak?'✓ ':'')+tekst;e.hidden=!tekst}
+function opisTwitcha(t){
+  if(!t.dostepny)return T('Ta wersja nie ma połączenia z Twitchem.','This version has no Twitch connection.');
+  if(t.blad)return t.blad;
+  if(!t.polaczony)return t.kod?T('Czekam na potwierdzenie…','Waiting for confirmation…'):'';
+  if(t.uwaga)return t.uwaga;
+  if(!t.nasluchuje)return T('Łączę z czatem…','Connecting to chat…');
+  return T('Połączono, kanał ','Connected, channel ')+t.kanal;
+}
+function punkt(nazwa,zrobione,opis,numer){
+  const p=$('p-'+nazwa);p.classList.toggle('zrobione',zrobione);
+  p.querySelector('.znacznik').textContent=zrobione?'✓':numer;
+  $('o-'+nazwa).textContent=opis;
+}
+function ustawienia(s){
+  const u=s.ustawienia,t=s.twitch;
+  stanik('stanSpotify',s.zalogowany,s.zalogowany?T('Spotify połączone','Spotify connected'):'');
+  for(const b of document.querySelectorAll('[data-droga]'))b.setAttribute('aria-pressed',u.droga===b.dataset.droga);
+  $('d-twitch').hidden=u.droga!=='twitch';$('d-sb').hidden=u.droga!=='sb';
+  for(const el of document.querySelectorAll('.odpisuj'))el.checked=u.odpisujNaCzacie;
+  $('twPolacz').hidden=!t.dostepny||t.polaczony||!!t.kod;
+  $('twKod').hidden=!t.kod;$('kodTwitch').textContent=t.kod;
+  if(/^https:\/\/(www\.)?twitch\.tv\//.test(t.adres))$('linkTwitch').href=t.adres;
+  $('twWyloguj').hidden=!t.polaczony;
+  stanik('stanTwitch',t.nasluchuje&&!t.uwaga,opisTwitcha(t));
+  stanik('stanTest',u.sprawdzone,u.sprawdzone?T('Działa! Prośba widza dotarła.','It works! A viewer request arrived.'):T('Czekam na pierwszą udaną prośbę…','Waiting for the first successful request…'));
+  stanik('stanSb',false,u.droga!=='sb'||u.sprawdzone?'':s.sbOstatnio?T('Streamer.bot odezwał się o ','Streamer.bot last called at ')+s.sbOstatnio:T('Streamer.bot jeszcze się nie odezwał.','Streamer.bot has not called yet.'));
+  const drogaOk=u.droga==='twitch'?t.polaczony:u.droga==='sb';
+  const todo=T('Do zrobienia','To do');
+  punkt('spotify',s.zalogowany,s.zalogowany?T('Połączone','Connected'):todo,1);
+  punkt('droga',drogaOk,u.droga==='twitch'?(t.polaczony?T('Prosto z Twitcha: ','Straight from Twitch: ')+t.kanal:T('Połącz kanał','Connect your channel')):u.droga==='sb'?T('Przez Streamer.bota','Through Streamer.bot'):todo,2);
+  punkt('test',u.sprawdzone,u.sprawdzone?T('Sprawdzone','Tested'):todo,3);
+  punkt('obs',false,T('Jeśli chcesz','Optional'),4);
+  const zrobione=[s.zalogowany,drogaOk,u.sprawdzone].filter(Boolean).length;
+  $('wszystko').hidden=zrobione<3;
+  $('postep').textContent=T('Do działania potrzebne: ','Required: ')+zrobione+T(' z 3 gotowe',' of 3 done');
+  // otwiera sie sam tylko pierwszy brakujacy punkt, reszte klika sie dowolnie
+  const brak=!s.zalogowany?'spotify':!drogaOk?'droga':!u.sprawdzone?'test':'';
+  if(brak!==biezacy){
+    if(biezacy)$('p-'+biezacy).open=false;
+    if(brak)$('p-'+brak).open=true;
+    biezacy=brak;
+  }
+}
+
+function element(klasa,tekst){const e=document.createElement('div');e.className=klasa;e.textContent=tekst;return e}
+let ostatnia='';
+const czas=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function wiersz(p,dopisek){
+  const li=document.createElement('li'),opis=element('rosnie',''),pod=element('opis',p.wykonawca+' · '+dopisek+' · ');
+  const kto=document.createElement('span');kto.className='kto';kto.textContent=p.kto;pod.append(kto);
+  opis.append(element('utwor',p.tytul),pod);opis.title=p.wykonawca+' – '+p.tytul;li.append(opis);return li;
+}
+function przycisk(znak,opis,akcja,wylaczony,klasa){
+  const b=document.createElement('button');b.className='maly '+(klasa||'');b.textContent=znak;
+  b.title=opis;b.setAttribute('aria-label',opis);b.disabled=wylaczony;b.onclick=akcja;return b;
+}
+async function odswiez(){
+  let s;
+  try{s=await(await fetch('/api/stan')).json()}
+  catch(e){$('problem').hidden=false;$('problem').textContent=T('Program nie działa. Uruchom {{NAZWA}}.','The app is not running. Start {{NAZWA}}.');return}
+  ustawJezyk(s.jezyk||'pl');
+  ostatniStan=s;
+  const tw=s.ustawienia.droga==='twitch'&&s.ustawienia.gotowe?(!s.twitch.polaczony?s.twitch.blad||T('Twitch niepołączony. Zajrzyj w Ustawienia.','Twitch not connected. Check Setup.'):s.twitch.blad||s.twitch.uwaga):'';
+  const problem=s.problem||tw||(s.zalogowany&&s.dni<14?T('Logowanie Spotify wygasa za '+s.dni+' dni. Wyloguj i zaloguj ponownie.','The Spotify login expires in '+s.dni+' days. Log out and log in again.'):'');
+  $('problem').hidden=!problem;$('problem').textContent=problem;
+  ustawienia(s);
+  $('wersja').textContent=s.wersja;
+  const a=s.aktualizacja,ukryta=sessionStorage.getItem('nowaUkryta')===(a&&a.wersja);
+  $('nowa').hidden=!a||ukryta||!/^https:\/\/github\.com\//.test(a.adres);
+  if(a){$('nowaTekst').textContent=T('Jest nowa wersja: '+a.wersja+'.','A new version is out: '+a.wersja+'.');$('nowaLink').href=a.adres}
+  if(dok){ // dok pokazuje sama kolejke
+    $('wOknie').hidden=s.zalogowany;$('praca').hidden=!s.zalogowany;
+  }else if(pierwszyStan){
+    if(!s.zalogowany||!s.ustawienia.gotowe)zakladka('ustawienia');
+  }
+  pierwszyStan=false;
+  $('status').textContent=!s.zalogowany?T('Spotify niepołączone','Spotify not connected'):
+    s.ustawienia.droga==='twitch'&&s.twitch.nasluchuje?T('Spotify i Twitch połączone','Spotify and Twitch connected'):T('Spotify połączone','Spotify connected');
+  $('powrot').textContent=s.powrot;
+  for(const id of pola){
+    const el=$(id);
+    if(zmieniane===id||document.activeElement===el&&el.type!=='checkbox')continue;
+    if(el.type==='checkbox')el.checked=s.ustawienia[id];else el.value=s.ustawienia[id];
+  }
+  $('tytul').textContent=s.teraz?s.teraz.tytul:T('Nic nie gra','Nothing is playing');
+  $('kto').textContent=s.teraz?s.teraz.wykonawca+(s.teraz.kto?T(' · od ',' · from ')+s.teraz.kto:'')+(s.teraz.gra?'':T(' · pauza',' · paused')):T('Włącz odtwarzanie w Spotify.','Start playback in Spotify.');
+  const nowa=JSON.stringify([s.kolejka,s.historia]);
+  if(nowa!==ostatnia){
+    ostatnia=nowa;
+    const czekajace=s.kolejka.filter(p=>!p.wSpotify);
+    $('kolejka').replaceChildren(...s.kolejka.map((p,i)=>{
+      const li=wiersz(p,czas(p.dlugosc));
+      li.prepend(element('nr',i+1));
+      if(p.wSpotify)li.append(element('znak',T('następny','next')));
+      else{
+        const m=czekajace.indexOf(p);
+        li.append(przycisk('⤒',T('Zagraj jako następny: ','Play next: ')+p.tytul,()=>wyslij('przesun',{nr:p.nr,krok:0}),m===0),
+                  przycisk('↑',T('Wyżej: ','Move up: ')+p.tytul,()=>wyslij('przesun',{nr:p.nr,krok:-1}),m===0),
+                  przycisk('↓',T('Niżej: ','Move down: ')+p.tytul,()=>wyslij('przesun',{nr:p.nr,krok:1}),m===czekajace.length-1));
+      }
+      li.append(przycisk('✕',T('Usuń: ','Remove: ')+p.tytul,()=>wyslij('usun',{nr:p.nr}),false,'groz'));
+      return li;
+    }));
+    $('historia').replaceChildren(...s.historia.map(p=>wiersz(p,T(p.status,{'zagrany':'played','pominięty':'skipped','usunięty':'removed','nieudany':'failed'}[p.status]||p.status))));
+    $('hist').hidden=!s.historia.length;
+    $('ile').textContent=T('Kolejka widzów','Viewer queue')+(s.kolejka.length?' ('+s.kolejka.length+')':'');
+  }
+  $('pusto').hidden=s.kolejka.length>0;
+  $('waznosc').textContent=T('Logowanie ważne jeszcze '+s.dni+' dni.','Login valid for '+s.dni+' more days.');
+}
+odswiez();setInterval(odswiez,2000);
+</script>
+</body>
+</html>

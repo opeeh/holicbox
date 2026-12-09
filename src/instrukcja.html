@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAZWA}} · instrukcja / guide</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  body{margin:0 auto;max-width:720px;padding:24px 16px 48px;background:#14121f;color:#f5f3ff;font:16px/1.55 "Segoe UI",sans-serif}
+  a{color:#b9a7ff}
+  h1{font-size:1.5rem;margin:0 0 4px}
+  h2{font-size:1.1rem;margin:32px 0 8px}
+  h3{font-size:1rem;margin:24px 0 6px}
+  img{display:block;max-width:100%;height:auto;border-radius:10px;margin:10px 0;background:#fff}
+  code{display:block;background:#221f33;border-radius:8px;padding:10px 12px;margin:8px 0;user-select:all;word-break:break-all}
+  button{font:inherit;color:inherit;background:#221f33;border:1px solid #453f66;border-radius:8px;padding:4px 14px;cursor:pointer}
+  button[aria-pressed=true]{background:#6d4aff;border-color:#6d4aff}
+  .male{color:#bdb8d6;font-size:.9rem}
+  details{background:#1e1b2e;border:1px solid #322e48;border-radius:10px;margin:10px 0;padding:0 14px}
+  details[open]{padding-bottom:12px}
+  summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:1.05rem;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.4rem;color:#bdb8d6}
+  details[open]>summary::after{content:"−"}
+  h4{margin:20px 0 6px}
+  html[lang=en] .pl,html[lang=pl] .en{display:none}
+</style>
+</head>
+<body>
+<p><button id="pl">Polski</button> <button id="en">English</button></p>
+
+<h1 class="pl">Jak ustawić {{NAZWA}}</h1>
+<h1 class="en">How to set up {{NAZWA}}</h1>
+<p class="pl male">Robisz to raz, zajmuje kilka minut. Potrzebne jest konto Spotify Premium.</p>
+<p class="en male">You do this once, it takes a few minutes. You need Spotify Premium.</p>
+
+<p class="pl">Kliknij temat, który chcesz ustawić. Do działania potrzebne są: Spotify i jedna droga dla próśb.</p>
+<p class="en">Click the topic you want to set up. You need Spotify and one request route.</p>
+
+<details id="spotify">
+<summary><span class="pl">Połącz Spotify</span><span class="en">Connect Spotify</span></summary>
+<h3 class="pl">1. Otwórz panel deweloperski i kliknij „Create app”</h3>
+<h3 class="en">1. Open the developer dashboard and click “Create app”</h3>
+<p><a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a></p>
+<p class="pl">Zaloguj się swoim kontem Spotify.</p>
+<p class="en">Log in with your own Spotify account.</p>
+<img src="/instrukcja/00-create-app.jpg" alt="Create app" width="970" height="293">
+<p class="pl">Za pierwszym razem Spotify pokaże swój regulamin. Przeczytaj, zaznacz zgodę i kliknij „Accept the terms”.</p>
+<p class="en">The first time, Spotify shows its terms. Read them, tick the box and click “Accept the terms”.</p>
+<img src="/instrukcja/01-regulamin.jpg" alt="Accept the terms" width="970" height="735" loading="lazy">
+
+<h3 class="pl">2. Wpisz nazwę i opis</h3>
+<h3 class="en">2. Enter a name and a description</h3>
+<p class="pl">Mogą być dowolne. Pole „Website” zostaw puste.</p>
+<p class="en">Anything will do. Leave “Website” empty.</p>
+<img src="/instrukcja/02-nazwa-i-opis.jpg" alt="App name, App description" width="960" height="606" loading="lazy">
+
+<h3 class="pl">3. Dodaj adres powrotny i zapisz</h3>
+<h3 class="en">3. Add the redirect address and save</h3>
+<p class="pl">Skopiuj ten adres dokładnie, wklej w „Redirect URI”, kliknij „Add”, zaznacz zgodę i kliknij „Save”.</p>
+<p class="en">Copy this address exactly, paste it into “Redirect URI”, click “Add”, tick the agreement and click “Save”.</p>
+<code>{{POWROT}}</code>
+<img src="/instrukcja/03-adres-powrotny-i-zgoda.jpg" alt="Redirect URIs, Add, Save" width="675" height="363" loading="lazy">
+
+<h3 class="pl">4. Skopiuj Client ID do {{NAZWA}}</h3>
+<h3 class="en">4. Copy the Client ID into {{NAZWA}}</h3>
+<p class="pl">Po zapisaniu zobaczysz stronę aplikacji. W sekcji „Credentials” skopiuj <b>Client ID</b>, wklej go w {{NAZWA}} i kliknij „Zaloguj do Spotify”. „Client secret” nie jest potrzebny: nie klikaj „View client secret” i nikomu go nie pokazuj.</p>
+<p class="en">After saving you land on the app page. Under “Credentials”, copy the <b>Client ID</b>, paste it into {{NAZWA}} and click the Spotify login button. You do not need the “Client secret”: do not click “View client secret” and never show it to anyone.</p>
+
+<h3 class="pl">5. Zaloguj się</h3>
+<h3 class="en">5. Log in</h3>
+<p class="pl">Wklej Client ID, kliknij „Zaloguj do Spotify” i w przeglądarce potwierdź zgodę.</p>
+<p class="en">Paste the Client ID, click “Log in to Spotify” and confirm in the browser.</p>
+<img class="pl" src="/instrukcja/05-podlacz.jpg" alt="{{NAZWA}}: Client ID" width="520" height="900" loading="lazy">
+<img class="en" src="/instrukcja/05-podlacz-en.jpg" alt="{{NAZWA}}: Client ID" width="520" height="900" loading="lazy">
+</details>
+
+<details id="twitch">
+<summary><span class="pl">Prośby prosto z Twitcha</span><span class="en">Requests straight from Twitch</span></summary>
+<h3 class="pl">Wybierz, skąd mają przychodzić prośby</h3>
+<h3 class="en">Choose how requests arrive</h3>
+<p class="pl">W programie wybierasz to w zakładce „Ustawienia”, punkt „Prośby widzów”. Wybierasz <b>jedną</b> drogę: prosto z Twitcha (nic więcej nie instalujesz) albo przez Streamer.bota.</p>
+<p class="en">In the app you choose this on the “Setup” tab, under “Viewer requests”. Pick <b>one</b> route: straight from Twitch (nothing else to install) or through Streamer.bot.</p>
+<img class="pl" src="/instrukcja/07-wybor.jpg" alt="{{NAZWA}}: Twitch / Streamer.bot" width="520" height="720" loading="lazy">
+<img class="en" src="/instrukcja/07-wybor-en.jpg" alt="{{NAZWA}}: Twitch / Streamer.bot" width="520" height="720" loading="lazy">
+
+<h3 class="pl">Prosto z Twitcha</h3>
+<h3 class="en">Straight from Twitch</h3>
+<ol class="pl">
+  <li>Wpisz nazwę i koszt nagrody. Zdecyduj, czy ma działać komenda <b>!sr</b> i czy program ma odpisywać na czacie.</li>
+  <li>Kliknij „Połącz z Twitchem”. Otworzy się strona Twitcha: sprawdź, że kod zgadza się z tym w programie, i kliknij „Autoryzuj”. Hasło wpisujesz tylko na stronie Twitcha.</li>
+  <li>Gdy pojawi się „Połączono”, program sam założył nagrodę. Nazwę i koszt zmieniaj w programie.</li>
+</ol>
+<ol class="en">
+  <li>Enter the reward name and cost. Decide whether the <b>!sr</b> command should work and whether the app replies in chat.</li>
+  <li>Click “Connect Twitch”. On the Twitch page check that the code matches the one in the app and click “Authorize”. You type your password only on Twitch.</li>
+  <li>Once it says “Connected”, the app has created the reward. Change its name and cost in the app.</li>
+</ol>
+<img class="pl" src="/instrukcja/08-twitch.jpg" alt="{{NAZWA}}: Twitch" width="520" height="1300" loading="lazy">
+<img class="en" src="/instrukcja/08-twitch-en.jpg" alt="{{NAZWA}}: Twitch" width="520" height="1300" loading="lazy">
+<p class="pl">Zwrot punktów i nagrody wymagają statusu Afilianta albo Partnera; bez niego działa samo !sr. Program musi być włączony podczas streama: prośby wysłane, gdy był wyłączony, czekają na Twitchu w kolejce nagród i oddasz je tam ręcznie. Jeśli masz już nagrodę o tej samej nazwie (np. ze Streamer.bota), podaj inną nazwę albo usuń tamtą.</p>
+<p class="en">Rewards and refunds need Affiliate or Partner status; without it only !sr works. Keep the app running while you stream: redemptions made while it was off wait in the Twitch reward queue and you refund them there. If a reward with the same name already exists (for example from Streamer.bot), use another name or delete that one.</p>
+</details>
+
+<details id="sb">
+<summary><span class="pl">Albo: prośby przez Streamer.bota</span><span class="en">Or: requests through Streamer.bot</span></summary>
+<h3 class="pl">Przez Streamer.bota</h3>
+<h3 class="en">Through Streamer.bot</h3>
+<p class="pl">Te same kroki z przyciskiem „Kopiuj kod” są w programie. Kod przekazuje nick widza i wpisany tekst do {{NAZWA}} na Twoim komputerze, zalicza nagrodę albo oddaje punkty. Nie czyta haseł i nic nie wysyła do internetu.</p>
+<p class="en">The app shows the same steps with a “Copy the code” button. The code passes the viewer's name and text to {{NAZWA}} on your computer and fulfils or refunds the reward. It reads no passwords and sends nothing to the internet.</p>
+<p class="pl">Prośby widzów przyjmuje <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> połączony z Twoim Twitchem. Musi działać na tym samym komputerze co {{NAZWA}}.</p>
+<p class="en">Viewer requests come in through <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> connected to your Twitch. It must run on the same computer as {{NAZWA}}.</p>
+<ol class="pl">
+  <li><b>Platforms → Twitch → Channel Point Rewards</b> → prawy klik → <b>Add</b>. Nazwa np. „Song Request”, włącz wpisywanie tekstu przez widza. Nie włączaj pomijania kolejki nagród. Nagrodę załóż właśnie tutaj: tylko wtedy punkty mogą wracać.</li>
+  <li><b>Actions</b> → dodaj akcję „Song Request”. W <b>Sub-Actions</b>: <b>Core → C# → Execute C# Code</b>. Wklej <a href="/akcja-sb" target="_blank">ten kod</a>, kliknij <b>Find Refs</b>, potem <b>Compile</b> i zapisz.</li>
+  <li>W <b>Triggers</b> tej akcji: <b>Twitch → Channel Reward → Reward Redemption</b> → Twoja nagroda.</li>
+</ol>
+<ol class="en">
+  <li><b>Platforms → Twitch → Channel Point Rewards</b> → right click → <b>Add</b>. Name it e.g. “Song Request” and require viewer text input. Do not let redemptions skip the request queue. Create the reward here: only then can points be refunded.</li>
+  <li><b>Actions</b> → add an action “Song Request”. Under <b>Sub-Actions</b>: <b>Core → C# → Execute C# Code</b>. Paste <a href="/akcja-sb" target="_blank">this code</a>, click <b>Find Refs</b>, then <b>Compile</b> and save.</li>
+  <li>Under <b>Triggers</b> of this action: <b>Twitch → Channel Reward → Reward Redemption</b> → your reward.</li>
+</ol>
+<p class="pl">Udana prośba zalicza nagrodę, nieudana (brak utworu, limit, program nie działa) oddaje punkty.</p>
+<p class="en">A successful request fulfils the reward; a failed one (not found, limit, app not running) refunds the points.</p>
+
+<h4 class="pl">Komenda na czacie, np. !sr (dodatkowo albo zamiast nagrody)</h4>
+<h4 class="en">Chat command, e.g. !sr (as well as or instead of the reward)</h4>
+<ol class="pl">
+  <li>W Streamer.bocie: <b>Commands</b> → prawy klik → <b>Add</b>. Nazwa „Song Request”, komenda <b>!sr</b>, włącz ją. Tam też ustawisz, kto może jej używać i jak często (cooldown).</li>
+  <li>W tej samej akcji „Song Request”, w <b>Triggers</b>: <b>Core → Commands → Command Triggered</b> → !sr.</li>
+  <li>Widz pisze: <b>!sr tytuł albo link ze Spotify</b>. Żeby dostawał odpowiedź na czacie, zaznacz w {{NAZWA}} „Odpisuj widzom na czacie” (zakładka „Zasady”). Tytuł i wykonawca mogą być w dowolnej kolejności.</li>
+</ol>
+<ol class="en">
+  <li>In Streamer.bot: <b>Commands</b> → right click → <b>Add</b>. Name it “Song Request”, command <b>!sr</b>, enable it. You can also set who may use it and the cooldown there.</li>
+  <li>In the same “Song Request” action, under <b>Triggers</b>: <b>Core → Commands → Command Triggered</b> → !sr.</li>
+  <li>Viewers type <b>!sr title or Spotify link</b>. To reply in chat, tick “Reply to viewers in chat” in {{NAZWA}} (tab “Rules”). Title and artist can be in any order.</li>
+</ol>
+<p class="pl male">Komenda jest darmowa dla widza, więc nie ma czego zwracać. Limity z zakładki „Zasady” działają tak samo.</p>
+<p class="en male">A command costs the viewer nothing, so there is nothing to refund. The app limits apply just the same.</p>
+</details>
+
+<details id="obs">
+<summary><span class="pl">Kolejka i panel w OBS</span><span class="en">The queue and the OBS dock</span></summary>
+<p class="pl">W oknie programu widzisz, kto co dodał. Możesz pomijać, usuwać i zmieniać kolejność. W OBS: <b>Doki → Własne doki przeglądarki</b>, wklej adres:</p>
+<p class="en">The app window shows who added what. You can skip, remove and reorder. In OBS: <b>Docks → Custom Browser Docks</b>, paste this address:</p>
+<code>{{DOK}}</code>
+<img class="pl" src="/instrukcja/06-kolejka.jpg" alt="{{NAZWA}}: queue" width="520" height="800" loading="lazy">
+<img class="en" src="/instrukcja/06-kolejka-en.jpg" alt="{{NAZWA}}: queue" width="520" height="800" loading="lazy">
+</details>
+
+<details id="pozniej">
+<summary><span class="pl">Co pół roku</span><span class="en">Every six months</span></summary>
+<p class="pl">Spotify wygasza logowanie po 6 miesiącach. Wtedy zaloguj się w {{NAZWA}} jeszcze raz, aplikacji nie tworzysz od nowa.</p>
+<p class="en">Spotify expires the login after 6 months. Just log in again in {{NAZWA}}; you do not create a new app.</p>
+</details>
+
+<script>
+  const ustaw=j=>{document.documentElement.lang=j;for(const k of ['pl','en'])document.getElementById(k).setAttribute('aria-pressed',k===j)};
+  for(const k of ['pl','en'])document.getElementById(k).onclick=()=>ustaw(k);
+  ustaw('{{JEZYK}}');
+  const otworz=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d){d.open=true;d.scrollIntoView()}};
+  addEventListener('hashchange',otworz);otworz();
+</script>
+</body>
+</html>
